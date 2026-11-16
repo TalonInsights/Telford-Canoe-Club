@@ -6,6 +6,10 @@
   ],
   "crons": [
     {
+      "path": "/api/cron/refresh-live-data",
+      "schedule": "*/5 * * * *"
+    },
+    {
       "path": "/api/cron/expiry-sweep",
       "schedule": "0 2 * * *"
     },
