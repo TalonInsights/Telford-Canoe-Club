@@ -35,7 +35,7 @@ export type WaterQuality = {
 }
 
 const API = 'https://environment.data.gov.uk'
-const REVALIDATE = 600 // 10 minutes, matching the river gauge (client order 8 Sep 2026)
+const REVALIDATE = 12 * 60 * 60 // 12 hours: bathing-water results change weekly at most
 
 /**
  * This endpoint answers in well under a second, unlike its flood-monitoring

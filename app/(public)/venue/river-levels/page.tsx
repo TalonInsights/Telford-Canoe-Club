@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     'Live Severn level for Jackfield Rapids from the Environment Agency gauge at Buildwas, what the level means for the rapid, and an upstream webcam.',
 }
 
-export const revalidate = 900
+export const revalidate = 300
 
 export default async function RiverLevelsPage() {
   const [level, bands, settings, guidance] = await Promise.all([

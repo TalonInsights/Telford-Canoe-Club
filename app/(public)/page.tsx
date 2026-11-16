@@ -20,7 +20,7 @@ import { getClubSettings } from '@/lib/queries/settings'
 import { getFacilities, getLatestPosts, getSportCards } from '@/lib/site-data'
 
 /** Static with 15-minute revalidation — the EA level refreshes on the same cycle. */
-export const revalidate = 900
+export const revalidate = 300
 
 export default async function HomePage() {
   const [settings, rawEvents] = await Promise.all([getClubSettings(), getUpcomingEvents(3)])

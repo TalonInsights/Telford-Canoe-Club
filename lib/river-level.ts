@@ -43,7 +43,7 @@ export type RiverLevel = {
 }
 
 const API = 'https://environment.data.gov.uk/flood-monitoring'
-const REVALIDATE = 600 // 10 minutes (client order 8 Sep 2026); the gauge publishes every 15
+const REVALIDATE = 300 // 5 minutes (Simon, Nov 2026); the gauge itself publishes every 15
 
 /**
  * Measured 8 Sep 2026: this API answered in anywhere from 4 to 26 seconds, and
@@ -60,7 +60,7 @@ const RENDER_TIMEOUT_MS = 6000
 const BACKGROUND_TIMEOUT_MS = 30000
 
 /** How recent an in-memory reading must be before we skip the network entirely. */
-const MEMO_FRESH_MS = 10 * 60 * 1000
+const MEMO_FRESH_MS = 5 * 60 * 1000
 
 /** 15-minute readings, so 13 covers the last three hours. */
 const WINDOW_READINGS = 13
