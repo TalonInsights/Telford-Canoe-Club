@@ -7,6 +7,7 @@
  * river because the card is interactive — information, not decoration.
  */
 
+import type { CSSProperties } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 
@@ -20,7 +21,7 @@ export function CardShell({
   image,
   imageAlt = '',
   imageSizes = '(min-width: 1024px) 384px, (min-width: 640px) 50vw, 100vw',
-  imagePosition,
+  imageStyle,
   eyebrow,
   title,
   summary,
@@ -32,8 +33,8 @@ export function CardShell({
   image?: string | null
   imageAlt?: string
   imageSizes?: string
-  /** CSS object-position (e.g. '50% 0%') — the uploader's chosen framing. */
-  imagePosition?: string
+  /** How the uploader framed the photo: position, and zoom if they pinched in. */
+  imageStyle?: CSSProperties
   eyebrow?: React.ReactNode
   title: string
   summary?: string
@@ -56,7 +57,7 @@ export function CardShell({
             alt={imageAlt}
             fill
             sizes={imageSizes}
-            style={imagePosition ? { objectPosition: imagePosition } : undefined}
+            style={imageStyle}
             className="object-cover"
           />
         ) : (
@@ -123,14 +124,14 @@ export function EventCard({
   when,
   location,
   status,
-  imagePosition,
+  imageStyle,
   ...props
 }: {
   href: string
   image?: string | null
   imageAlt?: string
   /** The framing the organiser chose; falls back to the top-anchored default. */
-  imagePosition?: string
+  imageStyle?: CSSProperties
   title: string
   summary?: string
   category?: string
@@ -144,7 +145,7 @@ export function EventCard({
       // Covers are uploaded by organisers and are often portrait. Without a
       // chosen focal point we keep the top, so a standing paddler's head is
       // never cropped out of the 3:2 thumbnail.
-      imagePosition={imagePosition ?? DEFAULT_COVER_FOCUS}
+      imageStyle={imageStyle ?? { objectPosition: DEFAULT_COVER_FOCUS }}
       eyebrow={category ? <Badge variant="outline">{category}</Badge> : undefined}
       meta={
         <>

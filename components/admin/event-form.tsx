@@ -11,19 +11,27 @@
 
 import { useRouter } from 'next/navigation'
 import { useState, useTransition } from 'react'
-import { ImageOff } from 'lucide-react'
+import { Crop, ImageOff } from 'lucide-react'
 import { toast } from 'sonner'
 
 import { saveEventAction } from '@/lib/actions/events'
-import { FocalPointPicker } from '@/components/admin/focal-point-picker'
+import { ImageCropEditor } from '@/components/admin/image-crop-editor'
 import { emptyEventForm, eventRowToForm, formToInput, type EventFormValues } from '@/lib/events/form'
-import { toFocalPoint } from '@/lib/images/focus'
+import { coverStyle, toFraming } from '@/lib/images/focus'
 import { eventCoverPath, eventImageUrl } from '@/lib/events/images'
 import { eventCategories, eventCategoryLabel, slugify, type EventCategory } from '@/lib/events/labels'
 import type { EventRow } from '@/lib/queries/events'
 import { uploadSiteImage } from '@/lib/storage/client-upload'
 import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from '@/components/ui/dialog'
 import { DateTimePicker } from '@/components/ui/date-picker'
 import { FileUpload } from '@/components/ui/file-upload'
 import { Field } from '@/components/ui/form-field'
@@ -92,6 +100,7 @@ export function EventForm({
     row ? eventRowToForm(row) : emptyEventForm()
   )
   const [slugTouched, setSlugTouched] = useState(mode === 'edit')
+  const [cropOpen, setCropOpen] = useState(false)
   const [pending, startTransition] = useTransition()
 
   const set = <K extends keyof EventFormValues>(key: K, value: EventFormValues[K]) =>
@@ -305,16 +314,25 @@ export function EventForm({
       </div>
 
       <div className="grid gap-4 lg:col-span-5">
-        <Card title="Picture" intro="Landscape works best. Once it's uploaded, drag the marker to choose what stays in frame — the previews show exactly how members will see it.">
+        <Card title="Picture" intro="Landscape works best. Your photo is kept exactly as uploaded — click it to move and zoom how it sits in the frame, as often as you like.">
           {coverUrl ? (
-            <FocalPointPicker
-              src={coverUrl}
-              value={toFocalPoint(form.coverFocusX, form.coverFocusY)}
-              onChange={(point) => {
-                set('coverFocusX', point ? point.x : null)
-                set('coverFocusY', point ? point.y : null)
-              }}
-            />
+            <button
+              type="button"
+              onClick={() => setCropOpen(true)}
+              aria-label="Change how this photo is positioned"
+              className="group relative block aspect-[3/2] w-full overflow-hidden rounded-lg border border-stone"
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={coverUrl}
+                alt=""
+                style={coverStyle(form.coverFocusX, form.coverFocusY, form.coverZoom)}
+                className="absolute inset-0 size-full object-cover"
+              />
+              <span className="absolute inset-x-0 bottom-0 flex items-center justify-center gap-1.5 bg-deep/75 py-1.5 text-micro font-medium text-white opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
+                <Crop aria-hidden="true" className="size-3.5" /> Click to reposition
+              </span>
+            </button>
           ) : (
             <div className="flex aspect-[3/2] items-center justify-center rounded-lg bg-deep text-white/40">
               <ImageOff aria-hidden="true" className="size-8" />
@@ -429,6 +447,32 @@ export function EventForm({
           )}
         </section>
       </div>
+
+      <Dialog open={cropOpen} onOpenChange={setCropOpen}>
+        <DialogContent className="sm:max-w-xl">
+          <DialogHeader>
+            <DialogTitle>Position the photo</DialogTitle>
+            <DialogDescription>
+              Drag it about and zoom in. Nothing happens to the photo itself, so you can come back
+              and change this whenever you want.
+            </DialogDescription>
+          </DialogHeader>
+          {coverUrl && (
+            <ImageCropEditor
+              src={coverUrl}
+              value={toFraming(form.coverFocusX, form.coverFocusY, form.coverZoom)}
+              onChange={(next) => {
+                set('coverFocusX', next ? next.x : null)
+                set('coverFocusY', next ? next.y : null)
+                set('coverZoom', next ? next.zoom : null)
+              }}
+            />
+          )}
+          <DialogFooter>
+            <Button onClick={() => setCropOpen(false)}>Done</Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </div>
   )
 }

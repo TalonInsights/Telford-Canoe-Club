@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { Fragment } from 'react'
@@ -33,7 +34,7 @@ export function PageHero({
   intro,
   image,
   imageAlt = '',
-  imagePosition,
+  imageStyle,
   crumbs,
   breadcrumb,
   className,
@@ -42,8 +43,8 @@ export function PageHero({
   intro?: string
   image?: string
   imageAlt?: string
-  /** CSS object-position (e.g. '50% 0%'); omitted means the browser default, centre. */
-  imagePosition?: string
+  /** How the uploader framed the photo; omitted means the browser default, centre. */
+  imageStyle?: CSSProperties
   crumbs?: Crumb[]
   breadcrumb?: React.ReactNode
   className?: string
@@ -63,7 +64,7 @@ export function PageHero({
             fill
             priority
             sizes="100vw"
-            style={imagePosition ? { objectPosition: imagePosition } : undefined}
+            style={imageStyle}
             className="object-cover"
           />
           <div

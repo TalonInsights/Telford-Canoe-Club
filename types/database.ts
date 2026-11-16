@@ -629,6 +629,7 @@ export type Database = {
           cover_focus_x: number | null
           cover_focus_y: number | null
           cover_image_path: string | null
+          cover_zoom: number | null
           created_at: string
           ends_at: string | null
           id: string
@@ -664,6 +665,7 @@ export type Database = {
           cover_focus_x?: number | null
           cover_focus_y?: number | null
           cover_image_path?: string | null
+          cover_zoom?: number | null
           created_at?: string
           ends_at?: string | null
           id?: string
@@ -699,6 +701,7 @@ export type Database = {
           cover_focus_x?: number | null
           cover_focus_y?: number | null
           cover_image_path?: string | null
+          cover_zoom?: number | null
           created_at?: string
           ends_at?: string | null
           id?: string

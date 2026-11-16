@@ -10,7 +10,7 @@ import { Badge } from '@/components/ui/badge'
 import { EmptyState } from '@/components/ui/empty-state'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { eventImageUrl } from '@/lib/events/images'
-import { focusPosition } from '@/lib/images/focus'
+import { coverStyle } from '@/lib/images/focus'
 import { eventCategoryLabel } from '@/lib/events/labels'
 import { formatDateTimeRange } from '@/lib/format'
 import { getPublishedEvents } from '@/lib/queries/events'
@@ -59,7 +59,7 @@ export default async function EventsPage() {
                     key={e.id}
                     href={`/events/${e.slug}`}
                     image={eventImageUrl(e.cover_image_path)}
-                    imagePosition={focusPosition(e.cover_focus_x, e.cover_focus_y)}
+                    imageStyle={coverStyle(e.cover_focus_x, e.cover_focus_y, e.cover_zoom)}
                     imageAlt={e.title}
                     title={e.title}
                     summary={e.summary ?? undefined}
@@ -107,7 +107,7 @@ export default async function EventsPage() {
                     key={e.id}
                     href={`/events/${e.slug}`}
                     image={eventImageUrl(e.cover_image_path)}
-                    imagePosition={focusPosition(e.cover_focus_x, e.cover_focus_y)}
+                    imageStyle={coverStyle(e.cover_focus_x, e.cover_focus_y, e.cover_zoom)}
                     imageAlt={e.title}
                     title={e.title}
                     summary={e.summary ?? undefined}

@@ -17,6 +17,7 @@ function seedEvents(): EventRow[] {
   const base = {
     cover_focus_x: null,
     cover_focus_y: null,
+    cover_zoom: null,
     body: null,
     booking_closes_at: null,
     booking_opens_at: null,

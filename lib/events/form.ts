@@ -35,6 +35,7 @@ export type EventFormValues = {
   coverImagePath: string | null
   coverFocusX: number | null
   coverFocusY: number | null
+  coverZoom: number | null
 }
 
 export type EventInput = {
@@ -63,6 +64,7 @@ export type EventInput = {
   coverImagePath: string | null
   coverFocusX: number | null
   coverFocusY: number | null
+  coverZoom: number | null
 }
 
 export function emptyEventForm(): EventFormValues {
@@ -91,6 +93,7 @@ export function emptyEventForm(): EventFormValues {
     coverImagePath: null,
     coverFocusX: null,
     coverFocusY: null,
+    coverZoom: null,
   }
 }
 
@@ -120,6 +123,7 @@ export function eventRowToForm(row: Tables<'events'>): EventFormValues {
     coverImagePath: row.cover_image_path,
     coverFocusX: row.cover_focus_x,
     coverFocusY: row.cover_focus_y,
+    coverZoom: row.cover_zoom,
   }
 }
 
@@ -152,5 +156,6 @@ export function formToInput(id: string, f: EventFormValues): EventInput {
     coverImagePath: f.coverImagePath,
     coverFocusX: f.coverFocusX,
     coverFocusY: f.coverFocusY,
+    coverZoom: f.coverZoom,
   }
 }

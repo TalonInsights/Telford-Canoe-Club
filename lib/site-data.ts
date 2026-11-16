@@ -1,3 +1,5 @@
+import type { CSSProperties } from 'react'
+
 /**
  * HOME-03 — typed seed getters, the only file edited for home content.
  * Every getter already returns the shape the Supabase queries will; when
@@ -50,8 +52,8 @@ export type HomeEvent = {
   summary: string | null
   /** Resolved URL (storage or bundled placeholder) — see lib/events/images.ts. */
   image: string | null
-  /** CSS object-position for the cover, chosen by the organiser. */
-  imagePosition: string
+  /** How the organiser framed the cover (position, and zoom if pinched in). */
+  imageStyle: CSSProperties
   /** 'notice_only' means something on site that members are told about, not invited to. */
   kind: string
 }

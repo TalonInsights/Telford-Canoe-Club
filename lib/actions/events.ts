@@ -54,6 +54,7 @@ const eventSchema = z
     coverImagePath: z.string().trim().max(300).nullable(),
     coverFocusX: z.number().int().min(0).max(100).nullable(),
     coverFocusY: z.number().int().min(0).max(100).nullable(),
+    coverZoom: z.number().min(1).max(3).nullable(),
   })
   .refine((v) => !v.endsAt || Date.parse(v.endsAt) >= Date.parse(v.startsAt), {
     message: 'The end time is before the start',
@@ -130,6 +131,7 @@ export async function saveEventAction(
     cover_image_path: v.coverImagePath,
     cover_focus_x: v.coverFocusX,
     cover_focus_y: v.coverFocusY,
+    cover_zoom: v.coverZoom,
   }
 
   const friendly = (message: string, code?: string) =>
@@ -227,6 +229,7 @@ export async function duplicateEventAction(id: string): Promise<SaveEventResult>
     cover_image_path: src.cover_image_path,
     cover_focus_x: src.cover_focus_x,
     cover_focus_y: src.cover_focus_y,
+    cover_zoom: src.cover_zoom,
     status: 'draft',
     organiser_user_id: session.userId,
   })
