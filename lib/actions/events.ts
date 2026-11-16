@@ -52,6 +52,8 @@ const eventSchema = z
     bookingOpensAt: isoDate.nullable().optional(),
     bookingClosesAt: isoDate.nullable().optional(),
     coverImagePath: z.string().trim().max(300).nullable(),
+    coverFocusX: z.number().int().min(0).max(100).nullable(),
+    coverFocusY: z.number().int().min(0).max(100).nullable(),
   })
   .refine((v) => !v.endsAt || Date.parse(v.endsAt) >= Date.parse(v.startsAt), {
     message: 'The end time is before the start',
@@ -126,6 +128,8 @@ export async function saveEventAction(
         ? new Date(v.bookingClosesAt).toISOString()
         : null,
     cover_image_path: v.coverImagePath,
+    cover_focus_x: v.coverFocusX,
+    cover_focus_y: v.coverFocusY,
   }
 
   const friendly = (message: string, code?: string) =>
@@ -221,6 +225,8 @@ export async function duplicateEventAction(id: string): Promise<SaveEventResult>
     booking_opens_at: src.booking_opens_at,
     booking_closes_at: src.booking_closes_at,
     cover_image_path: src.cover_image_path,
+    cover_focus_x: src.cover_focus_x,
+    cover_focus_y: src.cover_focus_y,
     status: 'draft',
     organiser_user_id: session.userId,
   })

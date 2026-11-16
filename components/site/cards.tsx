@@ -12,6 +12,7 @@ import Link from 'next/link'
 
 import { ImageFallback } from '@/components/site/image-fallback'
 import { Badge } from '@/components/ui/badge'
+import { DEFAULT_COVER_FOCUS } from '@/lib/images/focus'
 import { cn } from '@/lib/utils'
 
 export function CardShell({
@@ -31,7 +32,7 @@ export function CardShell({
   image?: string | null
   imageAlt?: string
   imageSizes?: string
-  /** object-position utility (e.g. 'object-top') for covers we don't control the framing of. */
+  /** CSS object-position (e.g. '50% 0%') — the uploader's chosen framing. */
   imagePosition?: string
   eyebrow?: React.ReactNode
   title: string
@@ -55,7 +56,8 @@ export function CardShell({
             alt={imageAlt}
             fill
             sizes={imageSizes}
-            className={cn('object-cover', imagePosition)}
+            style={imagePosition ? { objectPosition: imagePosition } : undefined}
+            className="object-cover"
           />
         ) : (
           <ImageFallback />
@@ -121,11 +123,14 @@ export function EventCard({
   when,
   location,
   status,
+  imagePosition,
   ...props
 }: {
   href: string
   image?: string | null
   imageAlt?: string
+  /** The framing the organiser chose; falls back to the top-anchored default. */
+  imagePosition?: string
   title: string
   summary?: string
   category?: string
@@ -136,9 +141,10 @@ export function EventCard({
   return (
     <CardShell
       {...props}
-      // Event covers are member-uploaded and often portrait; anchor to the top
-      // so a standing paddler's head is never cropped out of the 3:2 thumbnail.
-      imagePosition="object-top"
+      // Covers are uploaded by organisers and are often portrait. Without a
+      // chosen focal point we keep the top, so a standing paddler's head is
+      // never cropped out of the 3:2 thumbnail.
+      imagePosition={imagePosition ?? DEFAULT_COVER_FOCUS}
       eyebrow={category ? <Badge variant="outline">{category}</Badge> : undefined}
       meta={
         <>

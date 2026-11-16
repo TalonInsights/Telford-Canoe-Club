@@ -10,6 +10,7 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { getSession } from '@/lib/auth/guards'
 import { eventImageUrl } from '@/lib/events/images'
+import { focusPosition } from '@/lib/images/focus'
 import { eventCategoryLabel, eventDetailsParagraphs } from '@/lib/events/labels'
 import { formatDateTimeRange, formatMoneyGBP } from '@/lib/format'
 import {
@@ -55,7 +56,7 @@ export default async function EventDetailPage({ params }: Params) {
         intro={event.summary ?? undefined}
         image={eventImageUrl(event.cover_image_path) ?? undefined}
         imageAlt={event.title}
-        imagePosition="object-top"
+        imagePosition={focusPosition(event.cover_focus_x, event.cover_focus_y)}
         crumbs={[{ title: 'Events', href: '/events' }]}
       />
       <Section tone="white">

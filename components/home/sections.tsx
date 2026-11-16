@@ -235,6 +235,7 @@ export function WhatsOn({ events }: { events: HomeEvent[] }) {
               key={e.slug}
               href={`/events/${e.slug}`}
               image={e.image}
+              imagePosition={e.imagePosition}
               imageAlt={e.title}
               title={e.title}
               summary={e.summary ?? undefined}

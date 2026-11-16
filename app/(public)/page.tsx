@@ -15,6 +15,7 @@ import { BlocksView } from '@/components/site/blocks-view'
 import { Container } from '@/components/layout/container'
 import { getContentBlock } from '@/lib/queries/content'
 import { eventImageUrl } from '@/lib/events/images'
+import { focusPosition } from '@/lib/images/focus'
 import { getUpcomingEvents } from '@/lib/queries/events'
 import { getClubSettings } from '@/lib/queries/settings'
 import { getFacilities, getLatestPosts, getSportCards } from '@/lib/site-data'
@@ -37,6 +38,7 @@ export default async function HomePage() {
     location: e.location_name,
     summary: e.summary,
     image: eventImageUrl(e.cover_image_path),
+    imagePosition: focusPosition(e.cover_focus_x, e.cover_focus_y),
     kind: e.kind,
   }))
 

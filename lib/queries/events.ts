@@ -15,6 +15,8 @@ function seedEvents(): EventRow[] {
     return d.toISOString()
   }
   const base = {
+    cover_focus_x: null,
+    cover_focus_y: null,
     body: null,
     booking_closes_at: null,
     booking_opens_at: null,

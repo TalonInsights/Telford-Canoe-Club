@@ -9,14 +9,15 @@
  * member's own session and the object path is saved with the row.
  */
 
-import Image from 'next/image'
 import { useRouter } from 'next/navigation'
 import { useState, useTransition } from 'react'
 import { ImageOff } from 'lucide-react'
 import { toast } from 'sonner'
 
 import { saveEventAction } from '@/lib/actions/events'
+import { FocalPointPicker } from '@/components/admin/focal-point-picker'
 import { emptyEventForm, eventRowToForm, formToInput, type EventFormValues } from '@/lib/events/form'
+import { toFocalPoint } from '@/lib/images/focus'
 import { eventCoverPath, eventImageUrl } from '@/lib/events/images'
 import { eventCategories, eventCategoryLabel, slugify, type EventCategory } from '@/lib/events/labels'
 import type { EventRow } from '@/lib/queries/events'
@@ -304,11 +305,16 @@ export function EventForm({
       </div>
 
       <div className="grid gap-4 lg:col-span-5">
-        <Card title="Picture" intro="Landscape works best. It fills the card and the top of the event page, anchored to the top so heads aren't cropped — this preview shows the exact crop.">
+        <Card title="Picture" intro="Landscape works best. Once it's uploaded, drag the marker to choose what stays in frame — the previews show exactly how members will see it.">
           {coverUrl ? (
-            <div className="relative aspect-[3/2] overflow-hidden rounded-lg border border-stone">
-              <Image src={coverUrl} alt="" fill unoptimized sizes="480px" className="object-cover object-top" />
-            </div>
+            <FocalPointPicker
+              src={coverUrl}
+              value={toFocalPoint(form.coverFocusX, form.coverFocusY)}
+              onChange={(point) => {
+                set('coverFocusX', point ? point.x : null)
+                set('coverFocusY', point ? point.y : null)
+              }}
+            />
           ) : (
             <div className="flex aspect-[3/2] items-center justify-center rounded-lg bg-deep text-white/40">
               <ImageOff aria-hidden="true" className="size-8" />

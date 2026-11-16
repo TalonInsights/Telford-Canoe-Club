@@ -626,6 +626,8 @@ export type Database = {
           category: string
           cost_note: string | null
           cost_pence: number
+          cover_focus_x: number | null
+          cover_focus_y: number | null
           cover_image_path: string | null
           created_at: string
           ends_at: string | null
@@ -659,6 +661,8 @@ export type Database = {
           category?: string
           cost_note?: string | null
           cost_pence?: number
+          cover_focus_x?: number | null
+          cover_focus_y?: number | null
           cover_image_path?: string | null
           created_at?: string
           ends_at?: string | null
@@ -692,6 +696,8 @@ export type Database = {
           category?: string
           cost_note?: string | null
           cost_pence?: number
+          cover_focus_x?: number | null
+          cover_focus_y?: number | null
           cover_image_path?: string | null
           created_at?: string
           ends_at?: string | null

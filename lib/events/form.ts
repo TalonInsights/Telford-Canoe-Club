@@ -33,6 +33,8 @@ export type EventFormValues = {
   bookingOpensAt?: Date
   bookingClosesAt?: Date
   coverImagePath: string | null
+  coverFocusX: number | null
+  coverFocusY: number | null
 }
 
 export type EventInput = {
@@ -59,6 +61,8 @@ export type EventInput = {
   bookingOpensAt?: string | null
   bookingClosesAt?: string | null
   coverImagePath: string | null
+  coverFocusX: number | null
+  coverFocusY: number | null
 }
 
 export function emptyEventForm(): EventFormValues {
@@ -85,6 +89,8 @@ export function emptyEventForm(): EventFormValues {
     bookingOpensAt: undefined,
     bookingClosesAt: undefined,
     coverImagePath: null,
+    coverFocusX: null,
+    coverFocusY: null,
   }
 }
 
@@ -112,6 +118,8 @@ export function eventRowToForm(row: Tables<'events'>): EventFormValues {
     bookingOpensAt: row.booking_opens_at ? new Date(row.booking_opens_at) : undefined,
     bookingClosesAt: row.booking_closes_at ? new Date(row.booking_closes_at) : undefined,
     coverImagePath: row.cover_image_path,
+    coverFocusX: row.cover_focus_x,
+    coverFocusY: row.cover_focus_y,
   }
 }
 
@@ -142,5 +150,7 @@ export function formToInput(id: string, f: EventFormValues): EventInput {
     bookingOpensAt: f.bookingOpensAt ? f.bookingOpensAt.toISOString() : null,
     bookingClosesAt: f.bookingClosesAt ? f.bookingClosesAt.toISOString() : null,
     coverImagePath: f.coverImagePath,
+    coverFocusX: f.coverFocusX,
+    coverFocusY: f.coverFocusY,
   }
 }

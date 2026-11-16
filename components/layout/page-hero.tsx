@@ -33,7 +33,7 @@ export function PageHero({
   intro,
   image,
   imageAlt = '',
-  imagePosition = 'object-center',
+  imagePosition,
   crumbs,
   breadcrumb,
   className,
@@ -42,7 +42,7 @@ export function PageHero({
   intro?: string
   image?: string
   imageAlt?: string
-  /** object-position utility for covers we don't frame (e.g. 'object-top' for event uploads). */
+  /** CSS object-position (e.g. '50% 0%'); omitted means the browser default, centre. */
   imagePosition?: string
   crumbs?: Crumb[]
   breadcrumb?: React.ReactNode
@@ -63,7 +63,8 @@ export function PageHero({
             fill
             priority
             sizes="100vw"
-            className={cn('object-cover', imagePosition)}
+            style={imagePosition ? { objectPosition: imagePosition } : undefined}
+            className="object-cover"
           />
           <div
             className="absolute inset-0 bg-gradient-to-t from-deep/95 via-deep/65 via-40% to-deep/25"
