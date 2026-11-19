@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import { Hero } from '@/components/home/hero'
 import {
   Anomaly,
@@ -19,9 +20,31 @@ import { coverStyle } from '@/lib/images/focus'
 import { getUpcomingEvents } from '@/lib/queries/events'
 import { getClubSettings } from '@/lib/queries/settings'
 import { getFacilities, getLatestPosts, getSportCards } from '@/lib/site-data'
+import { StructuredData } from '@/components/site/structured-data'
+import { CLUB_DESCRIPTION, clubStructuredData } from '@/lib/seo/structured-data'
 
-/** Static with 15-minute revalidation — the EA level refreshes on the same cycle. */
+/** Static with 5-minute revalidation — the EA level refreshes on the same cycle. */
 export const revalidate = 300
+
+/**
+ * The home page is the one page that should not wear the title template: every
+ * other page reads "Thing · Telford Canoe Club", but the front door needs to
+ * say what the club actually offers, not just repeat its name. Someone
+ * searching "kayaking Ironbridge" has to recognise this result as the answer.
+ */
+const HOME_TITLE = 'Telford Canoe Club | Kayaking and paddleboarding at Jackfield'
+
+export const metadata: Metadata = {
+  title: { absolute: HOME_TITLE },
+  description: CLUB_DESCRIPTION,
+  alternates: { canonical: '/' },
+  openGraph: {
+    title: HOME_TITLE,
+    description: CLUB_DESCRIPTION,
+    url: '/',
+    type: 'website',
+  },
+}
 
 export default async function HomePage() {
   const [settings, rawEvents] = await Promise.all([getClubSettings(), getUpcomingEvents(3)])
@@ -44,6 +67,7 @@ export default async function HomePage() {
 
   return (
     <>
+      <StructuredData data={clubStructuredData()} />
       <Hero />
       <StatusStrip />
       {notice.length > 0 && (
