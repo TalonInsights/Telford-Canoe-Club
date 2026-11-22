@@ -1,4 +1,4 @@
-﻿'use server'
+'use server'
 
 import { revalidatePath } from 'next/cache'
 import { z } from 'zod'
@@ -241,6 +241,34 @@ const adminCreateSchema = z.object({
   family: z.array(familyMemberSchema).max(12).default([]),
 })
 
+/**
+ * Postgres explains itself in constraint names and definer-function raises.
+ * The committee should never be shown either. Each of these is a real thing
+ * that can go wrong here, turned into the sentence that says what to do next.
+ *
+ * The first is the common one by a distance: somebody already has a membership
+ * for the year you picked. `memberships_one_active` is the partial unique index
+ * from 0005 that allows exactly one active membership per person per period.
+ */
+function friendlyMembershipError(message: string, code?: string): string {
+  if (code === '23505' || /memberships_one_active/.test(message)) {
+    return 'That person already has an active membership for the year you picked. Open their record to change the one they have, or choose a different membership year.'
+  }
+  if (/committee only/i.test(message)) {
+    return 'Adding a membership needs committee or admin access.'
+  }
+  if (/no such member/i.test(message)) {
+    return 'That account could not be found. It may have been removed since this page was opened.'
+  }
+  if (/no such membership type/i.test(message)) {
+    return 'That membership is no longer on sale. Pick another, or switch it back on under memberships on sale.'
+  }
+  if (/no such membership period/i.test(message)) {
+    return 'That membership year no longer exists. Pick another year.'
+  }
+  return message
+}
+
 /** P9-07 — grant a membership to an existing account (walk-up cash, imports). */
 export async function adminCreateMembershipAction(input: {
   userId: string
@@ -271,7 +299,7 @@ export async function adminCreateMembershipAction(input: {
     ...(parsed.data.note ? { p_note: parsed.data.note } : {}),
     p_family: familyPayload(parsed.data.family),
   })
-  if (error) return { ok: false, message: error.message }
+  if (error) return { ok: false, message: friendlyMembershipError(error.message, error.code) }
   revalidatePath('/admin/members')
   revalidatePath('/admin')
   return {
