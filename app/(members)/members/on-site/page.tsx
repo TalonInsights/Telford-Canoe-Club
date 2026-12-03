@@ -3,8 +3,11 @@ import { notFound } from 'next/navigation'
 import { ShieldCheck } from 'lucide-react'
 
 import { OnSiteBoard } from '@/components/members/on-site'
+import { OnSiteToday } from '@/components/members/on-site-today'
 import { requireCurrentMember } from '@/lib/auth/guards'
+import { onSiteToday } from '@/lib/checkins/today'
 import { getUpcomingCheckins } from '@/lib/queries/checkins'
+import { isJuniorDob } from '@/lib/schemas/auth'
 import { getClubSettings } from '@/lib/queries/settings'
 
 export const metadata: Metadata = {
@@ -14,13 +17,24 @@ export const metadata: Metadata = {
 }
 
 export default async function OnSitePage() {
-  const [, settings] = await Promise.all([requireCurrentMember(), getClubSettings()])
+  const [session, settings] = await Promise.all([requireCurrentMember(), getClubSettings()])
 
   // Switched off until the committee has decided visibility, name format and
   // retention. Off means the page does not exist, not that it is empty.
   if (!settings.checkinsEnabled) notFound()
 
   const checkins = await getUpcomingCheckins()
+  // Today is drawn from the week already fetched, so the headline view costs
+  // no extra round trip.
+  const today = onSiteToday(checkins)
+
+  // Everyone with a current membership reads this board; only adults post to
+  // it. The database enforces that in the insert policy (0026) — this mirrors
+  // it so a junior is told why, rather than meeting a silent refusal. A member
+  // with no date of birth on file is treated as an adult, exactly as the
+  // policy does.
+  const dateOfBirth = session.profile.date_of_birth
+  const canPost = !dateOfBirth || !isJuniorDob(dateOfBirth)
 
   return (
     <>
@@ -31,8 +45,17 @@ export default async function OnSitePage() {
       </p>
 
       <div className="mt-6">
-        <OnSiteBoard checkins={checkins} />
+        <OnSiteToday sessions={today} />
       </div>
+
+      <section aria-labelledby="on-site-week" className="mt-8">
+        <h2 id="on-site-week" className="text-lg">
+          The week ahead
+        </h2>
+        <div className="mt-3">
+          <OnSiteBoard checkins={checkins} canPost={canPost} />
+        </div>
+      </section>
 
       <div className="mt-8 flex items-start gap-3 rounded-xl border border-stone bg-card p-4">
         <ShieldCheck aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-river" />

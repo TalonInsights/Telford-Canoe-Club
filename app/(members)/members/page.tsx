@@ -9,6 +9,7 @@ import { getMemberNotices, getMyBookings, getMyMemberships } from '@/lib/queries
 import { getPublishedMinutes } from '@/lib/queries/minutes'
 import { getClubSettings } from '@/lib/queries/settings'
 import { getUpcomingCheckins } from '@/lib/queries/checkins'
+import { onSiteToday } from '@/lib/checkins/today'
 import { getMyOrders } from '@/lib/queries/merch'
 import { merchMemberStatusLabel } from '@/lib/merch/labels'
 import { formatDate } from '@/lib/format'
@@ -47,6 +48,7 @@ export default async function MembersDashboard() {
   ])
   const settings = await getClubSettings()
   const checkins = settings.checkinsEnabled ? await getUpcomingCheckins() : []
+  const today = onSiteToday(checkins)
   const active = memberships.find((m) => m.status === 'active')
 
   return (
@@ -95,12 +97,24 @@ export default async function MembersDashboard() {
       </Card>
       {settings.checkinsEnabled && (
         <Card title="Who is on site" icon={Users} href="/members/on-site">
-          {checkins.length > 0 ? (
+          {today.length > 0 ? (
             <p>
+              <Badge variant="success">
+                {today.length === 1 ? '1 on site today' : `${today.length} on site today`}
+              </Badge>
+              <span className="mt-2 block">
+                {today.map((c) => c.who).join(', ')}.
+                {checkins.length > today.length &&
+                  ` ${checkins.length - today.length} more later this week.`}
+              </span>
+            </p>
+          ) : checkins.length > 0 ? (
+            <p>
+              Nobody down today.{' '}
               {checkins.length === 1
                 ? 'One member has said they will be down'
                 : `${checkins.length} members have said they will be down`}{' '}
-              in the next week.
+              later this week.
             </p>
           ) : (
             <p>Say when you will be at Jackfield, and see who else is planning to be there.</p>

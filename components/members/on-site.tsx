@@ -41,7 +41,17 @@ function whenLabel(checkin: Checkin): string {
   return `${formatDateShort(checkin.startsAt)}, ${formatTime(checkin.startsAt)} to ${formatTime(checkin.endsAt)}`
 }
 
-export function OnSiteBoard({ checkins }: { checkins: Checkin[] }) {
+export function OnSiteBoard({
+  checkins,
+  canPost = true,
+}: {
+  checkins: Checkin[]
+  /**
+   * Adults post, everyone reads. The database decides this (0026); passing it
+   * in lets a junior be told why instead of being refused without explanation.
+   */
+  canPost?: boolean
+}) {
   const router = useRouter()
   const [open, setOpen] = useState(false)
   const [date, setDate] = useState(defaultDate)
@@ -83,9 +93,16 @@ export function OnSiteBoard({ checkins }: { checkins: Checkin[] }) {
   return (
     <div className="grid gap-4">
       <div className="flex flex-wrap items-center gap-3">
-        <Button onClick={() => setOpen(true)}>
-          <CalendarPlus aria-hidden="true" /> I&apos;m going to be on site
-        </Button>
+        {canPost ? (
+          <Button onClick={() => setOpen(true)}>
+            <CalendarPlus aria-hidden="true" /> I&apos;m going to be on site
+          </Button>
+        ) : (
+          <p className="rounded-lg border border-stone bg-foam px-3 py-2 text-sm text-ink-muted">
+            You can see who is going down, but putting your own name up is for members aged 18 and
+            over. Ask a parent or guardian to arrange your sessions with the committee.
+          </p>
+        )}
         {mine.length > 0 && (
           <p className="text-sm text-ink-muted">
             You have {mine.length === 1 ? 'one session' : `${mine.length} sessions`} up there.
@@ -98,7 +115,11 @@ export function OnSiteBoard({ checkins }: { checkins: Checkin[] }) {
           icon={Users}
           title="Nobody has said yet"
           description="Be the first. Put your name up and other members can decide to come down at the same time."
-          action={<Button onClick={() => setOpen(true)}>I&apos;m going to be on site</Button>}
+          action={
+            canPost ? (
+              <Button onClick={() => setOpen(true)}>I&apos;m going to be on site</Button>
+            ) : undefined
+          }
         />
       ) : (
         <ul className="grid gap-2">
